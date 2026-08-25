@@ -249,6 +249,16 @@ button {
   color: var(--muted);
 }
 
+.hero-statement {
+  position: relative;
+  z-index: 2;
+  margin-top: 1.75rem;
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.5;
+}
+
 .hero-meta-dot {
   width: 4px;
   height: 4px;
@@ -283,6 +293,7 @@ button {
   align-items: start;
   padding-block: 1.7rem;
   border-bottom: 1px solid var(--line);
+  text-decoration: none;
 }
 
 .work-row:first-child {

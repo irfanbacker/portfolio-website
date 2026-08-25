@@ -12,25 +12,28 @@ import portrait from "./assets/portrait.jpg";
 
 const projects = [
   {
-    year: "2025",
-    title: "Ledgerline",
-    role: "Lead engineer",
-    desc: "Invoicing and cash-flow tracking for small exporters. Multi-currency ledger, PDF pipeline, and a reconciliation view that cut monthly close from days to hours.",
-    stack: ["TypeScript", "PostgreSQL", "Node.js", "React"],
-  },
-  {
-    year: "2024",
-    title: "Harbour",
-    role: "Full-stack",
-    desc: "Booking platform for backwater houseboat operators along the Kerala coast. Offline-first search so captains can confirm trips with patchy signal.",
-    stack: ["SvelteKit", "Supabase", "IndexedDB"],
-  },
-  {
     year: "2023",
-    title: "Monsoon Watch",
-    role: "Side project",
-    desc: "Open-source dashboard aggregating IMD rainfall telemetry for district-level flood alerts. 40k sensor readings a minute on modest hardware.",
-    stack: ["Go", "TimescaleDB", "WebSockets"],
+    title: "pashword-tauri",
+    role: "Open source",
+    desc: "A Rust and Tauri port of pashword.app — a stateless password manager that derives passwords from a single key.",
+    stack: ["Rust", "Tauri", "TypeScript"],
+    url: "https://github.com/irfanbacker/pashword-tauri",
+  },
+  {
+    year: "2022",
+    title: "uPowerSimulator",
+    role: "Open source",
+    desc: "Assembler and simulator for a subset of the IBM Power ISA — from assembly text to register-level execution.",
+    stack: ["C", "Systems"],
+    url: "https://github.com/irfanbacker/uPowerSimulator",
+  },
+  {
+    year: "2022",
+    title: "MerkleSignatureScheme",
+    role: "Open source",
+    desc: "An implementation of the Merkle Signature Scheme built from Lamport and Winternitz one-time signatures.",
+    stack: ["Python", "Cryptography"],
+    url: "https://github.com/irfanbacker/MerkleSignatureScheme",
   },
 ];
 
@@ -238,12 +241,15 @@ export default function App() {
                 <Portrait reduced={reduced} />
                 <KineticTitle />
                 <motion.div className="hero-meta" variants={item}>
-                  <span>Full-stack developer</span>
+                  <span>Software engineer · Cisco Webex</span>
                   <span className="hero-meta-dot" aria-hidden="true" />
-                  <span>Kochi · UTC+5:30</span>
-                  <span className="hero-meta-dot" aria-hidden="true" />
-                  <span className="accent">Open to work</span>
+                  <span>Bengaluru · UTC+5:30</span>
                 </motion.div>
+                <motion.p className="hero-statement" variants={item}>
+                  I build the Java and Spring Boot microservices behind Webex —
+                  and away from work, the tools I want to exist: a Rust port,
+                  an ISA simulator, signature schemes.
+                </motion.p>
               </div>
               <motion.p className="hero-hint" variants={item}>
                 Move your cursor through the letters — scroll or press ↓ to
@@ -255,15 +261,20 @@ export default function App() {
           {current === 1 && (
             <Scene key="work" dir={dir} reduced={reduced}>
               <motion.p className="scene-label" variants={item}>
-                Selected work <span className="accent">/ 3</span>
+                Open source &amp; side projects <span className="accent">/ 3</span>
               </motion.p>
               <ul className="work-list">
                 {projects.map((p, i) => (
                   <motion.li
                     key={p.title}
-                    className="work-row"
                     variants={item}
                     style={{ listStyle: "none" }}
+                  >
+                  <a
+                    className="work-row"
+                    href={p.url}
+                    target="_blank"
+                    rel="noreferrer"
                   >
                     <span className="work-idx accent">
                       {String(i + 1).padStart(2, "0")}
@@ -283,6 +294,7 @@ export default function App() {
                       <span>{p.year}</span>
                       <span>{p.role}</span>
                     </span>
+                  </a>
                   </motion.li>
                 ))}
               </ul>
@@ -296,18 +308,17 @@ export default function App() {
               </motion.p>
               <div className="about-grid">
                 <motion.p className="about-lede" variants={item}>
-                  Seven years writing software for teams that ship. I care
-                  about the <em>unglamorous middle</em> of the stack — data
-                  models, migrations, the queue nobody wants to own — because
-                  that is where products quietly succeed or fail.
+                  Engineer on the Webex backend — Java and Spring Boot
+                  microservices at scale, plus the internal tools around them
+                  in Go, Rust, JavaScript, and Kubernetes.
                 </motion.p>
                 <motion.dl className="facts" variants={item}>
                   <dt>Now</dt>
-                  <dd>Senior engineer, contracting independently</dd>
+                  <dd>Software engineer, Cisco (Webex)</dd>
+                  <dt>Studied</dt>
+                  <dd>National Institute of Technology Karnataka</dd>
                   <dt>Strongest in</dt>
-                  <dd>TypeScript, Go, Postgres, and the space between them</dd>
-                  <dt>Off screen</dt>
-                  <dd>Rainy-day cycling, filter coffee, amateur cartography</dd>
+                  <dd>Java, Spring Boot, Kubernetes, Go</dd>
                 </motion.dl>
               </div>
             </Scene>
